@@ -1,0 +1,16 @@
+
+  body { background:#fff; color:#000; font-family:"Times New Roman",Times,serif; margin:8px 12px; max-width:900px; }
+  table { border-collapse:separate; border-spacing:2px; border:1px solid #888; margin:12px 0; }
+  th, td { padding:2px 8px; text-align:left; }
+  th { background:#ddd; }
+  td:last-child { text-align:right; }
+  input[type=text] { max-width:100%; }
+  .logo img, .logo svg { max-width:100%; height:auto; }
+  .logo.big img, .logo.big svg { width:360px; }
+  .logo.small img, .logo.small svg { width:150px; }
+  .hit { margin:0 0 14px 0; }
+  .hit .t { font-size:larger; font-weight:bold; }
+  .hit .u { color:#006600; font-size:smaller; }
+  .hit .s { margin:2px 0; }
+  .bar { background:#ccddff; padding:3px 8px; margin:10px 0; }
+  .note { font-size:smaller; color:#555; border-top:1px solid #aaa; margin-top:24px; padding-top:6px; }

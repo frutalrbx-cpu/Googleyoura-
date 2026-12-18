@@ -1,0 +1,149 @@
+[
+  {
+    "title": "Stanford University",
+    "url": "http://www.stanford.edu/",
+    "snippet": "Stanford University home page. Academics, admissions, research, campus life and news from Stanford, California.",
+    "size_k": 14,
+    "rank": 9
+  },
+  {
+    "title": "Stanford Computer Science Department",
+    "url": "http://www-cs.stanford.edu/",
+    "snippet": "The Department of Computer Science at Stanford: people, courses, research groups and technical reports.",
+    "size_k": 9,
+    "rank": 8
+  },
+  {
+    "title": "Stanford Digital Libraries Project",
+    "url": "http://www-diglib.stanford.edu/",
+    "snippet": "Research on interoperability and information retrieval for digital libraries, supported by the NSF/DARPA/NASA Digital Libraries Initiative.",
+    "size_k": 11,
+    "rank": 7
+  },
+  {
+    "title": "Sergey Brin's Home Page",
+    "url": "http://www-db.stanford.edu/~sergey/",
+    "snippet": "Research interests: data mining, search engines and the extraction of structured information from the web.",
+    "size_k": 3,
+    "rank": 7
+  },
+  {
+    "title": "Larry Page's Home Page",
+    "url": "http://www-pcd.stanford.edu/~page/",
+    "snippet": "Research on the link structure of the web and human-computer interaction. Links to the Backrub project.",
+    "size_k": 3,
+    "rank": 7
+  },
+  {
+    "title": "Backrub FAQ",
+    "url": "http://backrub.stanford.edu/FAQ.html",
+    "snippet": "Frequently asked questions about the Backrub and Google search engine research project at Stanford.",
+    "size_k": 6,
+    "rank": 6
+  },
+  {
+    "title": "Stanford Database Group",
+    "url": "http://www-db.stanford.edu/",
+    "snippet": "The Stanford database research group: data warehousing, web data management, information integration and mining.",
+    "size_k": 10,
+    "rank": 7
+  },
+  {
+    "title": "Stanford Libraries and Academic Information Resources",
+    "url": "http://www-sul.stanford.edu/",
+    "snippet": "Online catalogs, electronic journals, research databases and library services for the Stanford community.",
+    "size_k": 12,
+    "rank": 6
+  },
+  {
+    "title": "Stanford Daily Online",
+    "url": "http://daily.stanford.edu/",
+    "snippet": "News, sports and opinion from the student newspaper of Stanford University.",
+    "size_k": 18,
+    "rank": 5
+  },
+  {
+    "title": "Yahoo!",
+    "url": "http://www.yahoo.com/",
+    "snippet": "A hierarchical directory of web sites organized by category, with search across millions of listings.",
+    "size_k": 22,
+    "rank": 9
+  },
+  {
+    "title": "AltaVista: Main Page",
+    "url": "http://www.altavista.digital.com/",
+    "snippet": "Search the web with fast full-text indexing from Digital Equipment Corporation.",
+    "size_k": 5,
+    "rank": 8
+  },
+  {
+    "title": "Lycos Home Page: Your Personal Internet Guide",
+    "url": "http://www.lycos.com/",
+    "snippet": "Web search, directories and reviews. Find sites, images and sounds.",
+    "size_k": 17,
+    "rank": 8
+  },
+  {
+    "title": "Excite",
+    "url": "http://www.excite.com/",
+    "snippet": "Search the web by concept as well as keyword, with channels, reviews and news.",
+    "size_k": 20,
+    "rank": 7
+  },
+  {
+    "title": "Infoseek Guide",
+    "url": "http://www.infoseek.com/",
+    "snippet": "Search the web, Usenet newsgroups and more with Infoseek Guide.",
+    "size_k": 15,
+    "rank": 7
+  },
+  {
+    "title": "World Wide Web Consortium (W3C)",
+    "url": "http://www.w3.org/",
+    "snippet": "Specifications, software and news about HTML, HTTP, CSS and the future of the Web.",
+    "size_k": 16,
+    "rank": 9
+  },
+  {
+    "title": "Netscape Home Page",
+    "url": "http://home.netscape.com/",
+    "snippet": "Download Netscape Navigator and Communicator. Net Search, What's New and What's Cool.",
+    "size_k": 24,
+    "rank": 9
+  },
+  {
+    "title": "Microsoft Corporation",
+    "url": "http://www.microsoft.com/",
+    "snippet": "Downloads, Internet Explorer, product information and support for Windows and Office.",
+    "size_k": 21,
+    "rank": 8
+  },
+  {
+    "title": "MIT Artificial Intelligence Laboratory",
+    "url": "http://www.ai.mit.edu/",
+    "snippet": "Research in machine vision, robotics, learning and natural language at MIT.",
+    "size_k": 9,
+    "rank": 6
+  },
+  {
+    "title": "NCSA Mosaic Home Page",
+    "url": "http://www.ncsa.uiuc.edu/SDG/Software/Mosaic/",
+    "snippet": "The software that popularized the web browser, from the National Center for Supercomputing Applications.",
+    "size_k": 8,
+    "rank": 6
+  },
+  {
+    "title": "The Internet Archive",
+    "url": "http://www.archive.org/",
+    "snippet": "A digital library of Internet sites and other cultural artifacts in digital form.",
+    "size_k": 4,
+    "rank": 5
+  },
+  {
+    "title": "IBM Corporation",
+    "url": "http://www.ibm.com/",
+    "snippet": "Products, services, research news and Deep Blue chess computer information.",
+    "size_k": 19,
+    "rank": 8
+  }
+]
