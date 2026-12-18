@@ -1,4 +1,4 @@
-name: Unzip google_server1.zip
+name: Move extracted files to root
 
 on:
   workflow_dispatch:
@@ -7,33 +7,47 @@ permissions:
   contents: write
 
 jobs:
-  unzip:
+  move-to-root:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Extract to root and clean up
+      - name: Copy extracted folder contents to root and clean up
         run: |
-          mkdir -p _tmp_unzip
-          unzip -o google_server1.zip -d _tmp_unzip
-          rm -f google_server1.zip
-
-          # If the zip had a single top-level folder, copy from inside it
           shopt -s dotglob nullglob
-          items=(_tmp_unzip/*)
-          if [ "${#items[@]}" -eq 1 ] && [ -d "${items[0]}" ]; then
-            cp -rf "${items[0]}"/* .
-          else
-            cp -rf _tmp_unzip/* .
+
+          # Find server.py inside any subfolder
+          SERVER_PATH="$(find . -mindepth 2 -maxdepth 4 -type f -name "server.py" ! -path "./.git/*" ! -path "./.github/*" | head -n 1)"
+
+          if [ -z "$SERVER_PATH" ]; then
+            if [ -f "./server.py" ]; then
+              echo "server.py is already in the repo root."
+              rm -rf .github
+              exit 0
+            fi
+            echo "Could not find server.py. Current repo files:"
+            find . -maxdepth 3 ! -path "./.git/*"
+            exit 1
           fi
 
-          rm -rf _tmp_unzip .github
+          SRC_DIR="$(dirname "$SERVER_PATH")"
+          echo "Copying contents from $SRC_DIR to repo root"
+
+          mkdir -p _tmp_root
+          cp -rf "$SRC_DIR"/* _tmp_root/
+
+          # Remove the top-level extracted folder before copying into root
+          TOP_DIR="$(echo "$SRC_DIR" | sed 's|^\./||' | cut -d'/' -f1)"
+          rm -rf "$TOP_DIR"
+
+          cp -rf _tmp_root/* .
+          rm -rf _tmp_root .github
 
       - name: Commit clean root files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Extract google_server1.zip to root and remove workflow"
+          git diff --cached --quiet || git commit -m "Copy extracted files to root and remove workflow"
           git push
