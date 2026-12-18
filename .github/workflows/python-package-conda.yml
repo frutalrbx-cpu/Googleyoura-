@@ -1,0 +1,39 @@
+name: Unzip google_server1.zip
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Extract to root and clean up
+        run: |
+          mkdir -p _tmp_unzip
+          unzip -o google_server1.zip -d _tmp_unzip
+          rm -f google_server1.zip
+
+          # If the zip had a single top-level folder, copy from inside it
+          shopt -s dotglob nullglob
+          items=(_tmp_unzip/*)
+          if [ "${#items[@]}" -eq 1 ] && [ -d "${items[0]}" ]; then
+            cp -rf "${items[0]}"/* .
+          else
+            cp -rf _tmp_unzip/* .
+          fi
+
+          rm -rf _tmp_unzip .github
+
+      - name: Commit clean root files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Extract google_server1.zip to root and remove workflow"
+          git push
