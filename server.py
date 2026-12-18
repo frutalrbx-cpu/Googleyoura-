@@ -7,7 +7,6 @@ import urllib.request, urllib.error
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import urllib.parse
 from urllib.parse import urlparse, parse_qs, quote
-from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(ROOT, "static")
@@ -20,10 +19,7 @@ USE_GOOGLE = bool(API_KEY and CX)
 # --- Serper API (primary external search backend) ------------------------
 SERPER_API_KEY = os.environ.get("SERPER_API_KEY", "f6fdaa1ab1384cda61323b23380576119fbb5ff9").strip()
 USE_SERPER = bool(SERPER_API_KEY)
-from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
-port = int(os.environ.get("PORT", 10000))
-server = ThreadingHTTPServer(("0.0.0.0", port), YourHandler)  # swap in your handler class
-server.serve_forever()
+
 _cache = {}
 
 class SearchError(Exception):
@@ -251,8 +247,9 @@ class H(BaseHTTPRequestHandler):
         sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % a))
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+    default_port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+    port = int(os.environ.get("PORT", default_port))
     backend = "Serper API" if USE_SERPER else ("Google Custom Search API" if USE_GOOGLE else "local index.json")
-    print(f"Google (1997) running at http://localhost:{port}  (Ctrl+C to stop)")
+    print(f"Google (1997) running on 0.0.0.0:{port}  (Ctrl+C to stop)")
     print("Search backend:", backend)
     ThreadingHTTPServer(("0.0.0.0", port), H).serve_forever()
